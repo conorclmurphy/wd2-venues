@@ -537,7 +537,7 @@
     });
     document.documentElement.classList.add('wd2-stack-on');
     // SEE: the cards part is see-through so the photo shows behind the cards as they roll up. Set SEE to false (or add ?see=off to the address) for the knitted background as before.
-    var SEE = true;
+    var SEE = false; // switched off 17 Dec 2026 (set to true to bring the see-through cards back)
     if (SEE && !/[?&]see=off\b/.test(location.search) && secs[1].querySelector('.wd2-cards')) see(secs[0], secs[1]);
     layout();
     window.addEventListener('resize', soon);
