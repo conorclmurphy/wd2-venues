@@ -345,6 +345,18 @@
       "duo": true,
       "onstage": [
         {
+          "id": "DgGIpp8t3B2",
+          "seconds": 88,
+          "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/cathal-DgGIpp8t3B2.mp4",
+          "posterUrl": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/cathal-DgGIpp8t3B2-poster.jpg"
+        },
+        {
+          "id": "DgV2OPKxKKj",
+          "seconds": 61,
+          "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/cathal-DgV2OPKxKKj.mp4",
+          "posterUrl": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/cathal-DgV2OPKxKKj-poster.jpg"
+        },
+        {
           "id": "e45bc18e-4ff0-4307-af04-f70185913281",
           "seconds": 61
         },
