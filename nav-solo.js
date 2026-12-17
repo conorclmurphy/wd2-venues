@@ -414,6 +414,11 @@
     + 'html.wd2-stack-on .wd2-st.wd2-st-off{visibility:hidden}'
     // the menu bar stays with the photo and is covered along with it
     + 'html.wd2-stack-on main#page{z-index:auto!important}html.wd2-stack-on #header{position:fixed!important;z-index:3!important}html.wd2-stack-on body.header--menu-open #header{z-index:9999!important}'
+    // see-through cards (17 Dec 2026): the four cards roll up over the photo itself, on a dark glass instead of the knitted background
+    + 'html.wd2-stack-on .wd2-see>.section-border>.section-background>*{display:none!important}'
+    + 'html.wd2-stack-on .wd2-see .background-pause-button{display:none!important}'
+    + 'html.wd2-stack-on.wd2-see-on main#page{background:#04181b!important}'
+    + '@media (min-width:768px){html.wd2-stack-on.wd2-see-on main#page section.page-section:first-child{min-height:100svh!important}}'
     + '}';
   document.head.appendChild(st);
   var secs = [], obs = [], timer = 0;
@@ -488,7 +493,7 @@
     obs.forEach(function (o) { o.disconnect(); }); obs = [];
     for (i = 0; i < secs.length - 2; i++) (function (hide, mid, mark) {
       var T = Math.min(mid.offsetHeight, vh) - 140;
-      if (!mark || T < 80) { hide.classList.remove('wd2-st-off'); return; }
+      if (!mark || T < 80 || mid.wd2See) { hide.classList.remove('wd2-st-off'); return; }
       var o = new IntersectionObserver(function (en) { var covered = en[en.length - 1].isIntersecting; hide.classList.toggle('wd2-st-off', covered); motion(hide, !covered); }, { rootMargin: '0px 0px -' + Math.round(vh - T) + 'px 0px' });
       o.observe(mark); obs.push(o);
     })(secs[i], secs[i + 1], secs[i + 2].querySelector('.wd2-st-mark'));
@@ -502,6 +507,23 @@
     var playing = pause.classList.contains('visible') || (go ? !go.classList.contains('visible') : false);
     if (play !== playing) { try { (play ? (go || pause) : pause).click(); } catch (e) {} }
   }
+  function see(hero, cs) {
+    cs.wd2See = true; cs.wd2Bg = 'rgba(3,22,26,.72)'; cs.style.setProperty('--wd2-ov-bg', cs.wd2Bg);
+    cs.classList.add('wd2-see'); document.documentElement.classList.add('wd2-see-on');
+    // the heading, buttons and menu bar fade away as the cards come up, so they are not read through the glass
+    var cw = hero.querySelector('.content-wrapper'), tk = false, last = -1, lh = -1;
+    function up() {
+      tk = false;
+      var y = window.pageYOffset || 0, o = Math.max(0, 1 - y / (window.innerWidth < 768 ? 90 : window.innerHeight * 0.3));
+      o = Math.round(o * 50) / 50;
+      if (cw && o !== last) { last = o; cw.style.opacity = o; cw.style.pointerEvents = o < 0.3 ? 'none' : ''; }
+      var hd = document.querySelector('header#header'), ho = Math.max(0, Math.min(1, (hero.offsetHeight - 40 - y) / 100));
+      ho = Math.round(ho * 50) / 50;
+      if (hd && ho !== lh) { lh = ho; hd.style.opacity = ho; hd.style.pointerEvents = ho < 0.3 ? 'none' : ''; }
+    }
+    window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(up); } }, { passive: true });
+    window.addEventListener('resize', up); setTimeout(up, 600); up();
+  }
   function soon() { clearTimeout(timer); timer = setTimeout(layout, 120); }
   function start() {
     var art = document.querySelector('#page-regions, main#page');
@@ -514,6 +536,9 @@
       if (i > 1) { var mk = document.createElement('span'); mk.className = 'wd2-st-mark'; mk.setAttribute('aria-hidden', 'true'); s.appendChild(mk); }
     });
     document.documentElement.classList.add('wd2-stack-on');
+    // SEE: the cards part is see-through so the photo shows behind the cards as they roll up. Set SEE to false (or add ?see=off to the address) for the knitted background as before.
+    var SEE = true;
+    if (SEE && !/[?&]see=off\b/.test(location.search) && secs[1].querySelector('.wd2-cards')) see(secs[0], secs[1]);
     layout();
     window.addEventListener('resize', soon);
     if (mq.addEventListener) mq.addEventListener('change', soon);
