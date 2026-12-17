@@ -87,7 +87,7 @@ font-family:"Jost","Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;color
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (DATA) {
       var L = DATA.eventLabels || { ceremony: 'Ceremony & drinks reception', day2: 'Day 2', afterdinner: 'After dinner' };
-      var MUSICIANS = DATA.musicians.map(function (m) {
+      var MUSICIANS = DATA.musicians.filter(function (m) { return m.listed !== false; }).map(function (m) {
         return {
           name: m.name, hideName: !!m.hideName, events: m.events || [], tradBand: !!m.tradBand, duo: !!m.duo, pos: m.photoPosition || '',
           live: !!(m.live && m.url), url: m.url,

@@ -5,7 +5,6 @@
   "formAccessKey": "e22edaa4-9aee-4226-a8fc-120ab344273d",
   "ceremonyList": [
     "orlaith",
-    "curtis",
     "mathew",
     "cathal",
     "conort",
@@ -820,7 +819,8 @@
     {
       "slug": "andrew",
       "name": "Musician N",
-      "live": true,
+      "live": false,
+      "listed": false,
       "url": "https://weddingday2.ie/musician-n",
       "photo": "4b2e06cc-842b-4683-8bba-0a63a7883d11/The+INEC%2C+Killarney.It+was+an+honour+to+perform+this+weekend+on+the+same+stage+as+so+many+of+Ire.jpg",
       "bio": [
@@ -1110,7 +1110,8 @@
     {
       "slug": "curtis",
       "name": "Musician U",
-      "live": true,
+      "live": false,
+      "listed": false,
       "url": "https://weddingday2.ie/musician-u",
       "photo": "03030179-1b9a-4faa-ac82-049b2c06c8d3/musician-u-curtis-1.jpg",
       "photoPosition": "50% 30%",
